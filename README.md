@@ -1,117 +1,190 @@
-# InsureHer - AI-Based Insurance Platform
+# 🛡️ InsureHer - AI-Based Insurance Platform
 
-InsureHer is a portfolio-ready, full-stack insurance discovery platform designed around women's life stages and financial protection needs. Users can create secure accounts, browse insurance plans, obtain personalized smart recommendations, save plans, request quotes, and track requests from a dashboard.
+InsureHer is a full-stack, women-centric insurance platform designed to simplify the process of discovering and comparing insurance plans. The platform provides personalized insurance recommendations based on user information, life stage, budget, dependents, and coverage priorities.
 
-## Tech Stack
+## ✨ Features
 
-- Frontend: React.js, React Router, JavaScript, CSS
-- Backend: Node.js, Express.js, REST APIs
-- Database: MongoDB with Mongoose
-- Authentication: JWT + bcrypt password hashing
-- Recommendation engine: explainable weighted scoring based on profile, priorities, budget, age and dependents
-- Developer workflow: Git-ready project structure
+* 🔐 Secure user registration and login
+* 🤖 Personalized AI-style insurance matching
+* 🔎 Browse and explore insurance plans
+* 📊 Insurance plan match scoring
+* ❤️ Save preferred insurance plans
+* 📝 Request insurance quotes
+* 👤 Personalized user dashboard
+* 📱 Responsive and modern user interface
+* 🔗 REST API-based frontend/backend communication
+* 🗄️ MongoDB database integration
 
-## Main Features
+## 🤖 Smart Insurance Matching
 
-- Secure register/login flow
-- JWT-protected user dashboard
-- Insurance plan catalog with category filters and search
-- Plan detail pages
-- Personalized recommendation questionnaire
-- Recommendation scores with human-readable explanations
-- Save/remove favorite plans
-- Request insurance quotes
-- Track quote request status
-- Profile summary and dashboard metrics
-- Responsive UI
-- Seed script with sample insurance plans
+InsureHer includes a recommendation engine that evaluates user information such as:
 
-## Project Structure
+* Age
+* Life stage
+* Number of dependents
+* Budget
+* Coverage preferences
+* Insurance priorities
+
+The system evaluates available insurance plans and generates personalized match scores and recommendations.
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React.js
+* JavaScript
+* HTML5
+* CSS3
+* Vite
+
+### Backend
+
+* Node.js
+* Express.js
+* REST APIs
+* JWT Authentication
+* bcrypt
+
+### Database
+
+* MongoDB
+* Mongoose
+
+### Development Tools
+
+* Git
+* GitHub
+* VS Code
+* npm
+
+## 📁 Project Structure
 
 ```text
 insureher-project/
-  client/                 React application
-  server/                 Express + MongoDB API
-  README.md
-  package.json
+│
+├── client/
+│   ├── src/
+│   ├── public/
+│   ├── index.html
+│   └── package.json
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── data/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+├── .gitignore
+├── package.json
+└── README.md
 ```
 
-## Prerequisites
+## 🚀 Getting Started
 
-1. Node.js 18+
-2. MongoDB Community Server OR a free MongoDB Atlas database
-3. npm
-
-## Setup
-
-### 1. Configure the backend
-
-Copy the example environment file:
+### 1. Clone the repository
 
 ```bash
-cd server
-cp .env.example .env
+git clone https://github.com/titlydey/InsureHer-AI-Insurance-Platform.git
 ```
 
-On Windows PowerShell:
+Enter the project directory:
 
-```powershell
-Copy-Item .env.example .env
-```
-
-Edit `server/.env` and set your MongoDB connection string and a strong JWT secret.
-
-For local MongoDB:
-
-```env
-MONGO_URI=mongodb://127.0.0.1:27017/insureher
-JWT_SECRET=replace_this_with_a_long_random_secret
-PORT=5000
-CLIENT_URL=http://localhost:5173
+```bash
+cd InsureHer-AI-Insurance-Platform/insureher-project
 ```
 
 ### 2. Install dependencies
-
-From the project root:
 
 ```bash
 npm run install:all
 ```
 
-### 3. Seed insurance plans
+### 3. Configure environment variables
 
-Make sure MongoDB is running, then:
+Create a `.env` file inside the `server` directory.
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/insureher
+JWT_SECRET=your_secure_secret_key
+PORT=5000
+CLIENT_URL=http://localhost:5173
+```
+
+Do not commit your real `.env` file to GitHub.
+
+### 4. Start MongoDB
+
+Make sure your local MongoDB Server service is running.
+
+### 5. Seed the database
 
 ```bash
 npm run seed
 ```
 
-### 4. Run the project
+### 6. Start the application
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+The frontend will run at:
 
-## REST API Overview
+```text
+http://localhost:5173
+```
 
-- `POST /api/auth/register` - register
-- `POST /api/auth/login` - login
-- `GET /api/auth/me` - current user
-- `GET /api/plans` - list/search/filter plans
-- `GET /api/plans/:id` - plan details
-- `POST /api/recommendations` - personalized recommendations
-- `GET /api/users/saved` - saved plans
-- `POST /api/users/saved/:planId` - save a plan
-- `DELETE /api/users/saved/:planId` - remove a saved plan
-- `POST /api/quotes` - request a quote
-- `GET /api/quotes` - current user's quote requests
+The backend API will run at:
 
-## Recommendation Engine
+```text
+http://localhost:5000
+```
 
-The recommendation API does not depend on a paid external model. It calculates a transparent suitability score for each policy using factors such as life stage, coverage priorities, dependents, age, plan category, and budget. The API returns both a score and reasons, making the result easy to explain in a project interview.
+## 🔐 Security
 
-## Important Note
+InsureHer uses authentication and backend security practices including:
 
-This is an educational/demo insurance platform. It does not sell regulated insurance products, bind coverage, provide financial advice, or process real payments. For production use, add insurer integrations, regulatory/legal review, stronger security controls, audit logs, verification, rate limiting, monitoring, and compliant consent/privacy workflows.
+* Password hashing
+* JWT-based authentication
+* Protected API routes
+* Environment variables for sensitive configuration
+* MongoDB/Mongoose data models
+
+Sensitive `.env` files are excluded from Git using `.gitignore`.
+
+## 💡 Project Purpose
+
+InsureHer was developed as a full-stack project demonstrating how modern web technologies can be combined to create a personalized insurance discovery experience.
+
+The project focuses on accessibility, personalized recommendations, secure authentication, API-driven data handling, and a user-friendly insurance exploration experience.
+
+## 🔮 Future Improvements
+
+* Integration with real insurance-provider APIs
+* More advanced machine-learning recommendation models
+* Email notifications
+* Online insurance applications
+* Premium calculators
+* Admin dashboard
+* Cloud deployment
+* Additional security and validation
+* Real-time quote integrations
+
+## 👩‍💻 Developer
+
+**Titli Dey**
+
+Built with React.js, Express.js, MongoDB, JavaScript, and REST APIs.
+
+Made with ❤️ by Titli Dey.
+
+## 📄 License
+
+This project is intended for educational and portfolio purposes.
