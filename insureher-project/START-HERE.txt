@@ -1,0 +1,15 @@
+INSUREHER - START HERE
+
+1. Install Node.js and MongoDB Community Server.
+2. Open this folder in VS Code.
+3. Copy server/.env.example to server/.env.
+4. Start MongoDB.
+5. In the VS Code terminal run:
+
+   npm run install:all
+   npm run seed
+   npm run dev
+
+6. Open http://localhost:5173
+
+See README.md for full instructions and API documentation.
